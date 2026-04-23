@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QR Code Viewer</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 50px; background: #f0f2f5; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 100%; max-width: 500px; text-align: center; }
+        textarea { width: 100%; height: 150px; margin: 20px 0; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-family: monospace; resize: none; }
+        button { background: #28a745; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background: #218838; }
+        #result { margin-top: 30px; display: none; }
+        img { border: 4px solid #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 256px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Paste QR Code String</h2>
+    <p>Paste the long <code>qr_code</code> string from Postman below:</p>
+    
+    <textarea id="base64Input" placeholder="Starts with iVBORw0KGgo..."></textarea>
+    
+    <button onclick="viewQR()">View QR Code</button>
+
+    <div id="result">
+        <h3>Your Scannable QR Code:</h3>
+        <img id="qrDisplay" src="" alt="QR Code">
+        <p style="color: #666; font-size: 14px;">Scan this with Google Authenticator</p>
+    </div>
+</div>
+
+<script>
+    function viewQR() {
+        const input = document.getElementById('base64Input').value.trim();
+        if (!input) return alert("Please paste the string first!");
+
+        const display = document.getElementById('qrDisplay');
+        const container = document.getElementById('result');
+
+        // This is the magic line that turns the string into an image
+        display.src = "data:image/png;base64," + input;
+        container.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
